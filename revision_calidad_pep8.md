@@ -72,3 +72,62 @@ de organización y legibilidad en los módulos del proyecto.
 También se establecieron oportunidades de mejora para
 fortalecer la uniformidad del código y su mantenimiento,
 de acuerdo con las recomendaciones de PEP 8.
+
+## 6. Validación funcional del módulo de control de presión
+
+Se realizaron tres pruebas en Google Colab utilizando
+valores simulados para verificar las condiciones de
+operación del algoritmo.
+
+| Prueba | Presión inicial | Resultado |
+|---|---:|---|
+| Inyección y flujo normal | 0.0 bar | Finalizó en 2.60 bar |
+| Apertura del escape | 5.0 bar | Disminuyó a 4.20 bar |
+| Condición crítica | 6.0 bar | Detuvo el ciclo y activó la alerta |
+
+**Análisis:** Las pruebas permitieron comprobar la
+ejecución de las condiciones de inyección, flujo normal,
+apertura del escape y detención por presión crítica.
+
+## 7. Validación funcional del módulo MPPT
+
+Se verificaron los tres registros del diccionario
+Phocos MPPT y se realizaron pruebas con mediciones
+simuladas.
+
+| Registro | Valor probado | Resultado |
+|---|---:|---|
+| 0x10 | 120.0 | Dentro del límite |
+| 0x11 | 65.0 | Supera el límite |
+| 0x15 | 18.0 | Registro deshabilitado |
+| 0x20 | 10.0 | Registro no encontrado |
+
+**Análisis:** Se comprobó la consulta de registros,
+la comparación con los límites establecidos y la
+identificación de registros deshabilitados e inexistentes.
+
+Como oportunidad de mejora se incorporó en la prueba
+una comprobación de system_flag antes de validar
+la medición.
+
+## 8. Conclusión de las pruebas funcionales
+
+Se realizaron siete casos de prueba distribuidos
+entre los dos módulos del proyecto: tres para el
+controlador de presión y cuatro para el módulo MPPT.
+
+Los resultados observados coincidieron con los
+comportamientos esperados en los escenarios simulados.
+Estas pruebas aportan evidencia de la validación
+funcional del código, aunque no representan una
+certificación de seguridad de los equipos físicos.
+
+## 9. Evidencias de ejecución
+
+Las capturas obtenidas en Google Colab documentan
+los resultados de las pruebas de control de presión
+y del controlador solar MPPT.
+
+Estas evidencias complementan la revisión estática
+y las recomendaciones de calidad del código.
+
